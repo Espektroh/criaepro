@@ -242,6 +242,9 @@ export default function MetaAdsCase() {
               <p><strong>Conversa não é venda.</strong> Medimos conversas iniciadas no WhatsApp. Qualificação e fechamento dependem do atendimento comercial e não entram nestes números.</p>
               <p><strong>Sem maquiagem.</strong> Meses sem registros aparecem como lacuna, não como zero. 2026 vai até 13/11.</p>
             </div>
+            <a className="btn btn--primary" href="/portfolio/estudo-meta-ads.html" style={{ marginTop: "1.8rem" }}>
+              Ver estudo completo com receita estimada <ArrowRight width={18} height={18} aria-hidden="true" />
+            </a>
           </div>
         </section>
 
