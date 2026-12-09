@@ -89,6 +89,33 @@ export default function Portfolio() {
           </div>
         </section>
 
+        {/* CASE */}
+        <section className="section">
+          <div className="container">
+            <Reveal>
+              <span className="eyebrow">Estudo de caso</span>
+            </Reveal>
+            <Reveal delay={0.05}>
+              <a href="/portfolio/meta-ads" className={styles.caseCard}>
+                <div>
+                  <span className={styles.caseTag}>Meta Ads · 3 anos de dados reais</span>
+                  <h2 className={styles.caseTitle}>
+                    Custo por conversa no WhatsApp de R$&nbsp;20,55 para R$&nbsp;2,74.
+                  </h2>
+                  <span className={styles.caseLink}>
+                    Ver o estudo completo <ArrowRight width={18} height={18} aria-hidden="true" />
+                  </span>
+                </div>
+                <dl className={styles.caseStats}>
+                  <div><dt>5.715</dt><dd>conversas iniciadas</dd></div>
+                  <div><dt>−87%</dt><dd>custo por conversa</dd></div>
+                  <div><dt>6,8 mi</dt><dd>impressões</dd></div>
+                </dl>
+              </a>
+            </Reveal>
+          </div>
+        </section>
+
         {/* GALLERY */}
         <section className="section">
           <div className="container">

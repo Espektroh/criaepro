@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meta Ads: estudo completo</title>
+<meta name="claude:search" content="Estudo de retorno de anúncios no Meta (Facebook e Instagram) para cursos profissionalizantes, estimando matrículas e receita a partir das conversas no WhatsApp. Tem uma calculadora com taxa de fechamento e ticket ajustáveis, cenários e ressalvas. Visual preto, branco e amarelo, estilo relatório de agência.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: relatório de agência, direto, números primeiro
+   IDEA: uma fita de caixa, real investido entra, matrícula sai
+   PICTURE: funil horizontal conversa → matrícula → receita, com a calculadora viva
+   COLOUR/TYPE: branco, tinta #111, amarelo Criae #f4c400; Figtree
+   LAYOUT: faixa preta de abertura, calculadora, cenários, ressalvas */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f0f0f);--bg2:light-dark(#f7f6f3,#1a1a18);--ink:light-dark(#111,#f3f2ee);--mut:light-dark(#54534d,#a9a79e);--hair:light-dark(rgba(17,17,17,.12),rgba(255,255,255,.14));--y:#f4c400}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+h1,h2{line-height:1.05;letter-spacing:-.03em;text-wrap:balance;margin:0}h2{font-size:clamp(26px,3.4vw,40px)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:#111;color:#f3f2ee}.brand{font-weight:800;font-size:20px;letter-spacing:-.03em}.brand b{color:var(--y)}
+.hero h1{font-size:clamp(34px,5.6vw,60px);margin:28px 0 16px;max-width:24ch}.hero h1 span{color:var(--y)}
+.lead{color:#bdbbb2;max-width:62ch;font-size:17px;margin:0}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:40px;border-radius:18px;overflow:hidden}
+.st{background:#1d1d1b;padding:22px 20px}.st:last-child{background:var(--y);color:#111}
+.st small{display:block;font-size:14px;opacity:.75}.st strong{display:block;font-size:clamp(24px,3vw,36px);font-weight:800;letter-spacing:-.03em;margin-top:6px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.toc a{color:#f3f2ee;border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:8px 14px;font-size:14px;text-decoration:none}.toc a:hover{border-color:var(--y);color:var(--y)}
+.st em{font-style:normal;font-size:13px;opacity:.7}
+@media(max-width:720px){.flow{grid-template-columns:1fr 1fr}}
+</style>
+<header class="band hero"><div class="wrap">
+  <div class="brand">Criae<b>.</b></div>
+  <h1>Três anos de Meta Ads: custo por conversa de R$&nbsp;20,55 para <span>R$&nbsp;2,74</span> e cerca de R$&nbsp;1&nbsp;milhão em matrículas.</h1>
+  <p class="lead">Dados reais do Gerenciador de Anúncios (out/2023 a 13/11/2026), 86 campanhas, R$ 25.020 investidos. A receita usa a taxa de fechamento de 10% informada pelo comercial e ticket de R$ 2.100 por aluno.</p>
+  <nav class="toc"><a href="#visao">Visão geral</a><a href="#anos">Por ano</a><a href="#mes">Mês a mês</a><a href="#frentes">Frentes</a><a href="#d30">Últimos 30 dias</a><a href="#receita">Receita</a><a href="#premissas">Premissas</a></nav>
+  <div class="flow">
+    <div class="st"><small>Investido em cursos</small><strong class="num">R$ 10.388</strong><em>2 frentes de curso</em></div>
+    <div class="st"><small>Conversas no WhatsApp</small><strong class="num">4.944</strong><em>R$ 2,10 cada</em></div>
+    <div class="st"><small>Matrículas estimadas</small><strong class="num" id="fA">494</strong><em id="fAc">R$ 21 por aluno</em></div>
+    <div class="st"><small>Receita estimada</small><strong class="num" id="fR">R$ 1,04 mi</strong><em id="fX">≈ 100× o investido</em></div>
+  </div>
+</div></header>
+
+
+<style>
+.sub{color:var(--mut);margin:10px 0 0;max-width:70ch}
+.kg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.k{border:1px solid var(--hair);border-radius:16px;padding:18px}.k strong{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.03em}.k span{font-size:14px;color:var(--mut)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.pills span{background:var(--bg2);border-radius:99px;padding:6px 12px;font-size:14px}
+.yg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.y{border:1px solid var(--hair);border-radius:18px;padding:22px}.y.hot{background:var(--y);color:#111;border-color:var(--y)}
+.y b{font-size:14px}.y strong{display:block;font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.04em;margin-top:8px}
+.y ul{list-style:none;padding:0;margin:14px 0 0;border-top:1px solid var(--hair);padding-top:12px;font-size:14px;display:grid;gap:4px}
+.y.hot ul{border-color:rgba(0,0,0,.2)}
+.fig{position:relative;min-height:300px;margin-top:20px;background:var(--bg);border:1px solid var(--hair);border-radius:18px}
+.fig>svg{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px)}
+.lg{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-size:14px;color:var(--mut)}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-size:13px;font-weight:600;color:var(--mut);padding:8px 10px;border-bottom:1px solid var(--hair);cursor:pointer;white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--hair)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tw{margin-top:18px;max-height:560px;overflow:auto;border:1px solid var(--hair);border-radius:14px}.tw thead th{position:sticky;top:0;background:var(--bg)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.tools input,.tools select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--hair);border-radius:12px;background:var(--bg);color:var(--ink)}
+.tools input{flex:1 1 240px}
+.tag{font-size:12px;border-radius:99px;padding:2px 8px;background:var(--bg2);white-space:nowrap}.tag.on{background:var(--y);color:#111}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:20px}
+.hb{display:grid;gap:12px}.hb div{display:grid;grid-template-columns:110px minmax(0,1fr) 120px;gap:12px;align-items:center;font-size:15px}
+.hb .tr{height:12px}.hb .n{text-align:right}
+@media(max-width:760px){.kg{grid-template-columns:1fr 1fr}.yg,.two{grid-template-columns:1fr}}
+</style>
+<section class="band" id="visao"><div class="wrap">
+  <h2>Visão geral do período máximo.</h2>
+  <p class="sub">13/10/2023 a 13/11/2026, último dia parcial. Alcance é o total sem duplicidade informado pela Meta.</p>
+  <div class="kg">
+    <div class="k"><strong class="num">R$ 25.020</strong><span>investidos</span></div>
+    <div class="k"><strong class="num">5.715</strong><span>conversas no WhatsApp · R$ 4,38 cada</span></div>
+    <div class="k"><strong class="num">6,78 mi</strong><span>impressões · CPM R$ 3,69</span></div>
+    <div class="k"><strong class="num">2,81 mi</strong><span>pessoas alcançadas</span></div>
+    <div class="k"><strong class="num">68.835</strong><span>cliques no link · R$ 0,36 cada</span></div>
+    <div class="k"><strong class="num">1,02%</strong><span>CTR do link</span></div>
+    <div class="k"><strong class="num">11.242</strong><span>visitas à página</span></div>
+    <div class="k"><strong class="num">86</strong><span>campanhas · 71 com gasto</span></div>
+  </div>
+  <div class="pills"><span>6 ativas</span><span>48 desativadas</span><span>8 concluídas</span><span>24 excluídas</span><span>Engajamento 36</span><span>Tráfego 24</span><span>Reconhecimento 23</span><span>Vendas 3</span></div>
+</div></section>
+
+<section class="band alt" id="anos"><div class="wrap">
+  <h2>Cada ano, mais conversa por real investido.</h2>
+  <div class="yg" id="yg"></div>
+  <p class="sub">Soma dos meses com registros na Meta. 2026 vai até 13/11. A soma mensal difere do total principal em R$ 0,60, diferença entre consultas da própria Meta.</p>
+</div></section>
+
+<section class="band" id="mes"><div class="wrap">
+  <h2>Conversas e investimento mês a mês.</h2>
+  <div class="fig" id="mf"><svg id="ms"></svg></div>
+  <div class="lg"><span><i style="background:var(--y)"></i>Conversas</span><span><i style="background:var(--ink);height:3px;vertical-align:3px"></i>Investimento (R$)</span><span>Traço no eixo: mês sem registros, não é zero</span></div>
+</div></section>
+
+<section class="band alt" id="frentes"><div class="wrap">
+  <h2>Oferta clara de curso conversa até 5× mais barato.</h2>
+  <p class="sub">Frentes agrupadas pelo nome das campanhas. Segurança, recrutamento e parte das "a classificar" rodaram com objetivo de tráfego ou alcance, então custo por conversa não se compara nelas.</p>
+  <div class="tw" style="max-height:none"><table><thead><tr><th>Frente</th><th class="n">Campanhas</th><th class="n">Investimento</th><th class="n">Impressões</th><th class="n">Cliques</th><th class="n">Conversas</th><th class="n">Custo/conversa</th></tr></thead><tbody id="ft"></tbody></table></div>
+</div></section>
+
+
+<section class="band alt" id="d30"><div class="wrap">
+  <h2>Últimos 30 dias: Facebook entrega volume, Instagram sai mais barato.</h2>
+  <p class="sub">13/10 a 11/11/2026 · R$ 915,81 investidos · 331 conversas · 8 conjuntos e 18 anúncios ativos no recorte.</p>
+  <div class="two">
+    <div><h3>Por plataforma</h3><div class="hb" id="pl"></div></div>
+    <div><h3>Conversas por hora do dia</h3><div class="fig" style="min-height:220px" id="hf"><svg id="hs"></svg></div><p class="sub">Picos entre 10h e 20h; madrugada quase sem resposta.</p></div>
+  </div>
+</div></section>
+
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;margin-top:28px;align-items:start}
+.ctl{display:grid;gap:22px}label{font-weight:600;display:flex;justify-content:space-between;gap:12px}
+input[type=range]{width:100%;height:44px;accent-color:#111}:root[data-theme=dark] input[type=range]{accent-color:var(--y)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) input[type=range]{accent-color:var(--y)}}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--hair);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+button:focus-visible,input:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.out{background:var(--y);color:#111;border-radius:22px;padding:28px}
+.out small{font-size:15px}.big{font-size:clamp(40px,6vw,68px);font-weight:800;letter-spacing:-.04em;line-height:1;margin:6px 0 18px}
+.out dl{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0;border-top:1px solid rgba(0,0,0,.2);padding-top:16px}
+.out dt{font-size:13px}.out dd{margin:0;font-size:22px;font-weight:800}
+.hint{color:var(--mut);font-size:14px;margin:0}
+@media(max-width:760px){.calc{grid-template-columns:1fr}}
+</style>
+<section class="band" id="receita"><div class="wrap">
+  <h2>Receita estimada: ajuste os números e veja o retorno.</h2>
+  <div class="calc">
+    <div class="ctl">
+      <div><span style="font-weight:600">Base de conversas</span>
+        <div class="seg" id="base" style="margin-top:10px">
+          <button aria-pressed="true" data-k="cursos">Só campanhas de curso</button>
+          <button aria-pressed="false" data-k="conta">Conta inteira</button>
+        </div></div>
+      <div><label for="tx">Taxa de fechamento <span class="num" id="txV">10%</span></label>
+        <input type="range" id="tx" min="1" max="25" step="1" value="10"></div>
+      <div><label for="tk">Ticket por aluno <span class="num" id="tkV">R$ 2.100</span></label>
+        <input type="range" id="tk" min="500" max="5000" step="100" value="2100"></div>
+      <p class="hint" id="baseNote"></p>
+    </div>
+    <div class="out" aria-live="polite">
+      <small>Receita estimada</small>
+      <div class="big num" id="oR"></div>
+      <dl>
+        <div><dt>Matrículas</dt><dd class="num" id="oA"></dd></div>
+        <div><dt>Retorno sobre anúncio</dt><dd class="num" id="oX"></dd></div>
+        <div><dt>Custo por matrícula</dt><dd class="num" id="oC"></dd></div>
+        <div><dt>Investimento</dt><dd class="num" id="oI"></dd></div>
+      </dl>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.alt{background:var(--bg2)}
+.rows{margin-top:24px;display:grid;gap:14px}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) 130px;gap:16px;align-items:center}
+.row b{font-weight:600}.tr{height:14px;background:var(--hair);border-radius:99px;overflow:hidden}.fl{height:100%;background:#111;border-radius:99px}
+:root[data-theme=dark] .fl{background:var(--y)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fl{background:var(--y)}}
+.row .num{text-align:right;font-weight:800}
+.row.mid .fl{background:var(--y)}
+@media(max-width:600px){.row{grid-template-columns:1fr auto}.row .tr{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="band alt"><div class="wrap">
+  <h2>Mesmo no cenário pessimista, a conta fecha.</h2>
+  <p class="hint" style="margin-top:10px">Campanhas de curso, ticket de R$ 2.100.</p>
+  <div class="rows" id="sc"></div>
+</div></section>
+
+<style>
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.notes p{margin:0;color:var(--mut);font-size:15px}.notes strong{display:block;color:var(--ink);margin-bottom:4px}
+@media(max-width:760px){.notes{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--hair);color:var(--mut);font-size:14px}
+</style>
+<section class="band" id="premissas"><div class="wrap">
+  <h2>O que esta conta assume.</h2>
+  <div class="notes">
+    <p><strong>É estimativa, não faturamento auditado.</strong>Os 10% são a taxa média informada pelo comercial e foram aplicados sobre as conversas. O cruzamento com o CRM, matrícula por matrícula, confirmaria o número.</p>
+    <p><strong>Receita bruta, não lucro.</strong>R$ 2.100 é o valor do curso. Custos de instrutor, estrutura e inadimplência não estão descontados.</p>
+    <p><strong>Conversa não é venda.</strong>A Meta mede conversas iniciadas. Matrícula depende do atendimento. Meses sem registros aparecem como lacuna, não como zero, e o cliente foi anonimizado.</p>
+    <p><strong>Período total, não só 2026.</strong>Conversas de out/2023 a 13/11/2026. A eficiência atual é bem maior: em 2026 cada conversa custou R$ 2,74, contra R$ 20,55 em 2024.</p>
+  </div>
+</div></section>
+<footer class="band"><div class="wrap">Criae · dados do Gerenciador de Anúncios da Meta extraídos em 13/11/2026, cliente anonimizado · @criaepro</div></footer>
+
+<script>
+{
+const B={cursos:{conv:4944,inv:10388.36,note:"Frentes Capacitação profissional e Clube esportivo: são as campanhas que vendem curso, onde os 10% se aplicam."},
+         conta:{conv:5715,inv:25020.13,note:"Todas as 86 campanhas, incluindo institucionais e recrutamento, que não vendem curso. Tende a superestimar matrículas e subestimar o retorno real por real investido em curso."}};
+let base="cursos";
+const $=id=>document.getElementById(id);
+const brl=(v,d=0)=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",minimumFractionDigits:d,maximumFractionDigits:d});
+const mi=v=>v>=1e6?"R$ "+(v/1e6).toLocaleString("pt-BR",{maximumFractionDigits:2})+" mi":brl(v);
+function calc(t,tk,b){const a=Math.floor(B[b].conv*t/100);const r=a*tk;return{a,r,x:r/B[b].inv,c:B[b].inv/a}}
+function render(){
+  const t=+$("tx").value,tk=+$("tk").value,k=calc(t,tk,base);
+  $("txV").textContent=t+"%";$("tkV").textContent=brl(tk);
+  $("oR").textContent=brl(k.r);$("oA").textContent=k.a.toLocaleString("pt-BR");
+  $("oX").textContent=Math.round(k.x)+"×";$("oC").textContent=brl(k.c,2);$("oI").textContent=brl(B[base].inv);
+  $("baseNote").textContent=B[base].note;
+}
+for(const b of document.querySelectorAll("#base button"))b.addEventListener("click",()=>{base=b.dataset.k;for(const o of document.querySelectorAll("#base button"))o.setAttribute("aria-pressed",o===b);render()});
+$("tx").addEventListener("input",render);$("tk").addEventListener("input",render);
+const S=[[5,"Pessimista · 5%"],[10,"Atual · 10%"],[15,"Otimista · 15%"]].map(([t,l])=>({l,t,...calc(t,2100,"cursos")}));
+const mx=Math.max(...S.map(s=>s.r));
+$("sc").innerHTML=S.map(s=>`<div class="row ${s.t===10?"mid":""}"><b>${s.l}</b><div class="tr"><div class="fl" style="width:${s.r/mx*100}%"></div></div><span class="num">${mi(s.r)}</span></div><p class="hint" style="margin:-6px 0 6px">${s.a} matrículas · ${Math.round(s.x)}× o investido · ${brl(s.c,2)} por aluno</p>`).join("");
+render();
+
+const Y=[["2024",9000.04,438,39591,3424123,"Foco em alcance e tráfego"],["2025",2906.77,488,1208,371001,"Transição para conversas"],["2026",13113.92,4789,28038,2981895,"Conversas no WhatsApp"]];
+$("yg").innerHTML=Y.map((y,i)=>`<div class="y ${i==2?"hot":""}"><b>${y[0]} · ${y[5]}</b><strong class="num">${brl(y[1]/y[2],2)}</strong><span>por conversa</span><ul><li>${brl(y[1])} investidos</li><li>${y[2].toLocaleString("pt-BR")} conversas</li><li>${y[3].toLocaleString("pt-BR")} cliques · ${(y[4]/1e6).toLocaleString("pt-BR",{maximumFractionDigits:2})} mi impressões</li></ul></div>`).join("");
+const M=[["2024-03",334.17,0],["2024-04",823.41,29],["2024-05",1476.47,24],["2024-06",null,null],["2024-07",1162.53,2],["2024-08",2167.32,47],["2024-09",800,34],["2024-10",458.94,96],["2024-11",1090.43,139],["2024-12",686.77,67],["2025-01",226.41,61],["2025-02",833.51,110],["2025-03",916.91,131],["2025-04",23.16,0],["2025-05",null,null],["2025-06",null,null],["2025-07",null,null],["2025-08",null,null],["2025-09",null,null],["2025-10",274.85,114],["2025-11",631.93,72],["2025-12",null,null],["2026-01",812.9,710],["2026-02",1024.55,314],["2026-03",1489.23,320],["2026-04",2114.15,359],["2026-05",1229.82,601],["2026-06",1229.97,590],["2026-07",1229.85,462],["2026-08",1231.02,427],["2026-09",1141.67,441],["2026-10",966.76,306],["2026-11",644,259]];
+const AB=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const ms=$("ms");
+const drawM=()=>{const W=ms.clientWidth,H=ms.clientHeight,L=40,R=46,T=10,Bt=26,bw=(W-L-R)/M.length,sm=W<520;
+ const yc=v=>T+(H-T-Bt)*(1-v/800),yi=v=>T+(H-T-Bt)*(1-v/2400);let s="";
+ for(const v of [0,200,400,600,800])s+=`<line x1="${L}" x2="${W-R}" y1="${yc(v)}" y2="${yc(v)}" stroke="var(--hair)"/><text x="${L-6}" y="${yc(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${v}</text><text x="${W-R+6}" y="${yc(v)+4}" font-size="12" fill="var(--mut)">${sm?"":(v*3/1000)+"k"}</text>`;
+ let pts=[];M.forEach((d,i)=>{const x=L+i*bw,[yy,mm]=d[0].split("-");
+  if(d[2]===null){s+=`<line x1="${x+bw*.2}" x2="${x+bw*.8}" y1="${yc(0)}" y2="${yc(0)}" stroke="var(--mut)" stroke-dasharray="3 3"/>`;pts.push(null)}
+  else{s+=`<rect x="${x+bw*.15}" y="${yc(d[2])}" width="${bw*.7}" height="${Math.max(yc(0)-yc(d[2]),1)}" rx="2" fill="#f4c400"><title>${AB[mm-1]}/${yy}: ${d[2]} conversas, ${brl(d[1],2)}</title></rect>`;pts.push([x+bw/2,yi(d[1])])}
+  if(mm=="01"||i==0)s+=`<text x="${x+bw/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--mut)">${AB[mm-1]}/${yy.slice(2)}</text>`});
+ let path="",pen=false;for(const p of pts){if(!p){pen=false;continue}path+=(pen?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1);pen=true}
+ s+=`<path d="${path}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;ms.innerHTML=s};
+const roM=new ResizeObserver(drawM);roM.observe(ms);
+const F=[["Capacitação profissional",33,6415.55,950720,7287,2804],["Clube esportivo",5,3972.81,731318,12508,2140],["Institucional / a classificar",18,6663.84,1129440,24648,689],["Serviços de segurança",2,3185.98,523251,17916,16],["A classificar",18,2984.05,2078487,5838,53],["Recrutamento",10,1797.9,1363696,638,13]];
+const nf=v=>v.toLocaleString("pt-BR");
+$("ft").innerHTML=F.map(f=>`<tr><td>${f[0]}</td><td class="n">${f[1]}</td><td class="n">${brl(f[2])}</td><td class="n">${nf(f[3])}</td><td class="n">${nf(f[4])}</td><td class="n">${nf(f[5])}</td><td class="n">${f[5]>=100?brl(f[2]/f[5],2):"não se aplica"}</td></tr>`).join("");
+const P=[["Facebook",633.3,206],["Instagram",277.4,120],["WhatsApp",5.1,4]];const pt=P.reduce((a,p)=>a+p[1],0);
+$("pl").innerHTML=P.map(p=>`<div><b>${p[0]}</b><div class="tr"><div class="fl" style="width:${p[1]/pt*100}%"></div></div><span class="n num">${brl(p[1]/p[2],2)}/conv.</span></div><p class="hint" style="margin:-6px 0 0">${Math.round(p[1]/pt*100)}% da verba · ${p[2]} conversas</p>`).join("");
+const HR=[8,6,4,3,5,2,7,13,16,14,20,22,17,27,13,18,21,19,23,20,18,13,11,11];const hs=$("hs");
+const drawH=()=>{const W=hs.clientWidth,H=hs.clientHeight,Bt=20,bw=W/24;let s="";
+ HR.forEach((v,i)=>{const h=(H-Bt)*v/30;s+=`<rect x="${i*bw+bw*.15}" y="${H-Bt-h}" width="${bw*.7}" height="${h}" rx="2" fill="${v>=18?"#f4c400":"var(--mut)"}"><title>${i}h: ${v} conversas</title></rect>`;if(i%3==0)s+=`<text x="${i*bw+bw/2}" y="${H-4}" text-anchor="middle" font-size="12" fill="var(--mut)">${i}h</text>`});hs.innerHTML=s};
+const roH=new ResizeObserver(drawH);roH.observe(hs);
+}
+</script>
+</body>
+</html>
